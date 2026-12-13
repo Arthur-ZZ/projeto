@@ -718,6 +718,11 @@ tr.me td:first-child{box-shadow:inset 4px 0 0 var(--gold)}
 }
 @media print{.hud,.dock,.bg,#fx{display:none}}
 </style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+
 </head>
 <body>
 <div class="bg" aria-hidden="true"><i class="aurora"></i><i class="stars"></i><i class="floor"></i><i class="sweep"></i><i class="grain"></i><i class="scan"></i></div>
@@ -727,6 +732,33 @@ tr.me td:first-child{box-shadow:inset 4px 0 0 var(--gold)}
 <div id="modal-root"></div>
 <script>
 "use strict";
+
+// ---------- CONEXÃO SUPABASE ----------
+const SUPABASE_URL = "https://vovqcmkcgsonkdiqubud.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_Tl6xImRmhSrIkvMFTYUaQQ_Vwu8crBp";
+
+const supabaseDB = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+(async () => {
+  try {
+    const { data, error } = await supabaseDB
+      .from("leaderboard")
+      .select("id")
+      .limit(1);
+
+    if (error) throw error;
+
+    console.log("SUPABASE CONECTADO!", data);
+  } catch (error) {
+    console.error("ERRO SUPABASE:", error.message);
+  }
+})();
+
+
 /* =====================================================================
    777WIN — arcade da sorte
    Banco de dados: IndexedDB (com fallback local persistente)
