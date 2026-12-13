@@ -2193,6 +2193,7 @@ async function saveCountry(code){
 }
 
 /* ---------- ranking ---------- */
+const DEMO = [];
 async function ranking(){
   const users = await DBX.listUsers(), real = [];
   for (const u of users) real.push({ nick:u.nick, won:u.won||0, country:u.country||"BR", me:u.id===U.id, real:true });
