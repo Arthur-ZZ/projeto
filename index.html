@@ -2193,7 +2193,6 @@ async function saveCountry(code){
 }
 
 /* ---------- ranking ---------- */
-const DEMO = [["Pixelzito",4850.5,"BR"],["NeonFox",3920,"CN"],["ArcadeAna",3180.5,"PT"],["Byte8",2740,"US"],["LuaRoxa",2210,"BR"],["DadoBR",1875.5,"AR"],["Kiko",1540,"JP"],["Sombra",1210.5,"DE"],["Mel",980,"FR"],["Ninja42",760.5,"KR"],["Zeca",540,"BR"],["CRT_Kid",320.5,"GB"]];
 async function ranking(){
   const users = await DBX.listUsers(), real = [];
   for (const u of users) real.push({ nick:u.nick, won:u.won||0, country:u.country||"BR", me:u.id===U.id, real:true });
